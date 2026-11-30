@@ -3,6 +3,7 @@ const previewImage = new Image();
 previewImage.className = 'preview-image';
 previewImage.hidden = true;
 preview.querySelector('.preview-media').append(previewImage);
+const original = preview.querySelector('.preview-original');
 const caption = preview.querySelector('#preview-caption');
 const close = preview.querySelector('.preview-close');
 const previous = preview.querySelector('.preview-prev');
@@ -23,6 +24,7 @@ function showImage(index) {
     previewImage.alt = label;
     caption.textContent = `Загружаю: ${label}${position}`;
     previous.disabled = next.disabled = entries.length < 2;
+    original.href = link.href;
     previewImage.src = link.href;
     previewImage.decode().then(() => {
         if (pending !== request) return;
@@ -72,26 +74,3 @@ if (typeof preview.showModal === 'function') {
         trigger?.focus({ preventScroll: true });
     });
 }
-
-const poster = document.querySelector('.hero-poster');
-const portrait = document.querySelector('.portrait img');
-const pointerMotion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-let frame = 0;
-
-function resetPortrait() {
-    cancelAnimationFrame(frame);
-    portrait.style.transform = '';
-}
-
-poster.addEventListener('pointermove', event => {
-    if (!pointerMotion.matches || event.pointerType !== 'mouse') return;
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => {
-        const bounds = poster.getBoundingClientRect();
-        const x = (event.clientX - bounds.left) / bounds.width - .5;
-        const y = (event.clientY - bounds.top) / bounds.height - .5;
-        portrait.style.transform = `perspective(1000px) translate3d(${x * 16}px, ${y * 6}px, 0) rotateY(${x * 5}deg)`;
-    });
-});
-poster.addEventListener('pointerleave', resetPortrait);
-pointerMotion.addEventListener('change', resetPortrait);
