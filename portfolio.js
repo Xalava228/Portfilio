@@ -74,3 +74,24 @@ if (typeof preview.showModal === 'function') {
         trigger?.focus({ preventScroll: true });
     });
 }
+
+const caseView = document.querySelector('.case-view');
+const casePicker = caseView.querySelector('.case-picker');
+const screenButtons = [...casePicker.querySelectorAll('button')];
+
+function selectScreen(selected) {
+    for (const button of screenButtons) {
+        const active = button === selected;
+        document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+        button.setAttribute('aria-pressed', String(active));
+    }
+}
+
+for (const button of screenButtons) {
+    button.addEventListener('click', () => selectScreen(button));
+}
+selectScreen(casePicker.querySelector(matchMedia('(max-width: 700px)').matches
+    ? '[aria-controls="club-mobile"]'
+    : '[aria-controls="club-home"]'));
+caseView.classList.add('is-interactive');
+casePicker.hidden = false;
