@@ -64,14 +64,10 @@ ul { padding: 0; margin: 0; list-style: none; }
     content:""; position:absolute; inset:0; z-index:4; pointer-events:none;
     background:url("assets/print-grain.webp") repeat; opacity:.82;
 }
-.site-head { display:flex; align-items:center; gap:clamp(12px,3vw,48px); min-height:68px; border-bottom:1px solid #565656; }
-.site-head a {text-decoration:none;}
-.wordmark {display:inline-flex; align-items:center; gap:10px; font:900 1.55rem/1 var(--display); letter-spacing:-.035em; text-transform:uppercase;}
-.wordmark img {width:32px;height:32px;transform:rotate(-5deg);}
-.site-nav {display:flex; gap:clamp(16px,3vw,50px); margin-left:auto;}
-.site-nav a, .head-contact {font-size:.88rem;}
-.head-contact {display:inline-flex;align-items:center;gap:7px;border-bottom:1px solid #777;}
-.site-head a:hover {color:var(--red);}
+.site-nav {display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:0 clamp(16px,3vw,50px); min-height:68px; border-bottom:1px solid #565656;}
+.site-nav a {display:inline-flex; align-items:center; min-height:44px; font-size:.88rem; text-decoration:none; white-space:nowrap;}
+.site-nav .head-contact {text-decoration:underline; text-underline-offset:.26em; text-decoration-color:#888;}
+.site-nav a:hover {color:var(--red);}
 .cover {flex:1;display:grid;grid-template-rows:minmax(clamp(350px,35vw,560px),1fr) auto;gap:14px;padding-top:clamp(18px,2.1vw,34px); padding-bottom:clamp(25px,3.5vw,60px);}
 .poster {position:relative; isolation:isolate;}
 .poster-role, .poster-city {position:absolute;z-index:3;text-transform:uppercase;}
@@ -211,12 +207,8 @@ html:has(#preview[open]) { overflow: hidden; scrollbar-gutter: stable; }
 @keyframes emblem-in {from {transform:translateY(8px) rotate(-2deg);opacity:.65;}}
 
 @media (max-width: 700px) {
-    .site-head {flex-wrap:wrap;gap:0 10px;padding-block:11px 6px;}
-    .wordmark {font-size:1.35rem;}
-    .wordmark img {width:27px;height:27px;}
-    .head-contact {margin-left:auto;order:1;}
-    .site-nav {order:2;width:100%;justify-content:space-between;margin:8px 0 0;}
-    .site-nav a,.head-contact {display:inline-flex;align-items:center;min-height:30px;}
+    .site-nav {min-height:56px;column-gap:clamp(8px,2.4vw,16px);}
+    .site-nav a {font-size:clamp(.8rem,3.55vw,.88rem);}
     .cover {grid-template-rows:minmax(325px,1fr) auto;}
     .poster-role {top:0;font-size:1.1rem;}
     .poster-city {top:0;font-size:.66rem;}
